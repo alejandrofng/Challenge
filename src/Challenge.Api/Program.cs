@@ -18,9 +18,12 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(o => o.SwaggerEndpoint("/openapi/v1.json", "v1"));
 }
 app.UseExceptionHandler();
 app.UseHttpsRedirection();
 app.MapHealthChecks("/health");
 
 app.Run();
+
+public partial class Program { }
